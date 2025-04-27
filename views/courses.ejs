@@ -1,0 +1,29 @@
+<form action="/courses" method="GET" class="filter-form">
+  <label for="level">Niveau :</label>
+  <select name="level" id="level">
+    <option value="">Tous</option>
+    <option value="Débutant" <%= filters.level === 'Débutant' ? 'selected' : '' %>>Débutant</option>
+    <option value="Intermédiaire" <%= filters.level === 'Intermédiaire' ? 'selected' : '' %>>Intermédiaire</option>
+    <option value="Avancé" <%= filters.level === 'Avancé' ? 'selected' : '' %>>Avancé</option>
+  </select>
+
+  <label for="maxPrice">Prix maximum (€) :</label>
+  <input type="number" name="maxPrice" id="maxPrice" value="<%= filters.maxPrice || '' %>">
+
+  <button type="submit">Filtrer</button>
+</form>
+
+<h2>Nos Cours</h2>
+<ul class="course-list">
+  <% if (courses.length === 0) { %>
+    <li>Aucun cours ne correspond à vos critères.</li>
+  <% } %>
+  <% courses.forEach(course => { %>
+    <li>
+      <h3><%= course.title %></h3>
+      <p><%= course.description %></p>
+      <p><strong>Niveau :</strong> <%= course.level %></p>
+      <p><strong>Prix :</strong> <%= course.price %> €</p>
+    </li>
+  <% }) %>
+</ul>
